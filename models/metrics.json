@@ -1,0 +1,80 @@
+{
+  "backtest": {
+    "4": {
+      "n_test": 488,
+      "mape_model_p50": 26.29039443060458,
+      "mape_last_value": 50.1461304945934,
+      "mape_seasonal_naive": 55.50301904437538,
+      "p10_p90_coverage": 0.7868852459016393,
+      "glut_rate_test": 0.11270491803278689,
+      "glut_auc": 0.8385051438169221,
+      "glut_brier": 0.1003683114627127,
+      "glut_precision_at_red": 0.46153846153846156,
+      "glut_recall_at_red": 0.32727272727272727,
+      "glut_recall_at_yellow": 0.5272727272727272,
+      "by_crop_mape_p50": {
+        "cabbage": 23.222459767902464,
+        "carrot": 30.30924309799631,
+        "pechay": 24.143397138235407,
+        "potato": 27.486477718284153
+      }
+    },
+    "8": {
+      "n_test": 472,
+      "mape_model_p50": 26.595981469093182,
+      "mape_last_value": 68.77211866793095,
+      "mape_seasonal_naive": 56.34876643493233,
+      "p10_p90_coverage": 0.7669491525423728,
+      "glut_rate_test": 0.11652542372881355,
+      "glut_auc": 0.8654458251580555,
+      "glut_brier": 0.09196600464845603,
+      "glut_precision_at_red": 0.6060606060606061,
+      "glut_recall_at_red": 0.36363636363636365,
+      "glut_recall_at_yellow": 0.6363636363636364,
+      "by_crop_mape_p50": {
+        "cabbage": 22.555468928068397,
+        "carrot": 32.13820887219918,
+        "pechay": 22.777055930761648,
+        "potato": 28.91319214534349
+      }
+    },
+    "12": {
+      "n_test": 456,
+      "mape_model_p50": 28.28593570111978,
+      "mape_last_value": 81.709982273699,
+      "mape_seasonal_naive": 57.196900243440616,
+      "p10_p90_coverage": 0.7807017543859649,
+      "glut_rate_test": 0.11842105263157894,
+      "glut_auc": 0.8033904551317488,
+      "glut_brier": 0.10872883271355202,
+      "glut_precision_at_red": 0.4074074074074074,
+      "glut_recall_at_red": 0.2037037037037037,
+      "glut_recall_at_yellow": 0.5,
+      "by_crop_mape_p50": {
+        "cabbage": 24.145175051423983,
+        "carrot": 34.86874136002936,
+        "pechay": 27.867429824308243,
+        "potato": 26.26239656871755
+      }
+    }
+  },
+  "ablation_no_registry_mape_p50": {
+    "4": 31.53706903915254,
+    "8": 32.97280230685379,
+    "12": 31.546051567459156
+  },
+  "supply_coverage_estimate": {
+    "cabbage": 0.34541435542394794,
+    "carrot": 0.3594251860664889,
+    "potato": 0.3439965994004206,
+    "pechay": 0.3590664194377875
+  },
+  "price_flexibility_estimate": {
+    "cabbage": 1.7599819917934267,
+    "carrot": 1.8052876075206012,
+    "potato": 1.72946948865979,
+    "pechay": 1.8413997665735864
+  },
+  "price_flexibility_true": 1.8,
+  "registry_coverage_true": 0.35
+}

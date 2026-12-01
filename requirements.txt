@@ -1,0 +1,14 @@
+streamlit==1.67.0
+plotly==7.2.0
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+scipy
+joblib
+SQLAlchemy==2.1.9
+fastapi
+uvicorn[standard]
+httpx
+python-multipart
+# On Google Cloud with Cloud SQL Postgres, also:
+# psycopg2-binary

@@ -1,0 +1,7 @@
+__pycache__/
+data/*.db
+.env
+.streamlit/secrets.toml
+data/*.csv
+models/*.joblib
+models/train_log.txt

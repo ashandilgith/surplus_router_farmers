@@ -1,0 +1,49 @@
+# Render Blueprint: two web services + a weekly cron job.
+services:
+  - type: web
+    name: anicast-web
+    runtime: python
+    buildCommand: pip install -r requirements.txt psycopg2-binary && python -m ml.train
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: ID_HASH_SECRET
+        generateValue: true
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: DATABASE_URL          # point both services at the same Render Postgres
+        fromDatabase: {name: anicast-db, property: connectionString}
+  - type: web
+    name: anicast-channels
+    runtime: python
+    buildCommand: pip install -r requirements.txt psycopg2-binary && python -m ml.train
+    startCommand: uvicorn channels.api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ID_HASH_SECRET        # MUST equal the web service's value
+        sync: false
+      - key: MESSENGER_VERIFY_TOKEN
+        sync: false
+      - key: MESSENGER_PAGE_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase: {name: anicast-db, property: connectionString}
+  - type: cron
+    name: anicast-weekly-alerts
+    runtime: python
+    schedule: "0 22 * * 0"         # Sunday 22:00 UTC = Monday 06:00 Manila
+    buildCommand: pip install -r requirements.txt psycopg2-binary
+    startCommand: python -m ml.train && python -m channels.push_alerts
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: anicast-db, property: connectionString}
+  - type: cron
+    name: anicast-morning-router
+    runtime: python
+    schedule: "0 20 * * *"         # 20:00 UTC = 04:00 Manila, every day
+    buildCommand: pip install -r requirements.txt psycopg2-binary
+    startCommand: python -m channels.run_router
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: anicast-db, property: connectionString}
+databases:
+  - name: anicast-db
+    plan: free
